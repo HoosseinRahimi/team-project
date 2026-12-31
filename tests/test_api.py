@@ -46,10 +46,11 @@ def test_get_users_returns_example_team_members(client):
         "parsa",
         "reza",
         "shahrad",
+        "shayan",
     ]
 
 
-@pytest.mark.parametrize("user_id", ["hossein", "ali", "reza", "parsa", "shahrad"])
+@pytest.mark.parametrize("user_id", ["hossein", "ali", "reza", "parsa", "shahrad", "shayan"])
 def test_get_user_returns_member(client, user_id):
     response = client.get(f"/api/users/{user_id}")
     assert response.status_code == 200
